@@ -15,7 +15,10 @@ APPS = {
     "huedrop": {"name": "Hue Drop", "package": "com.masterchicken.huedrop", "accent": "#2E7D12", "bg": "#F6FFF2", "share": False},
     "neonbridge": {"name": "Neon Bridge", "package": "com.masterchicken.neonbridge", "accent": "#00737F", "bg": "#F2FDFF", "share": False},
     "porchsale": {"name": "Porch Sale", "package": "com.masterchicken.porchsale", "accent": "#C8323A", "bg": "#FFFDF6", "share": False, "notify": True,
-                  "updated_tr": "24 Kasım 2026", "updated_en": "24 November 2026"},
+                  "updated_tr": "24 Kasım 2026", "updated_en": "28 November 2026", "en_only": True,
+                  "data_en": "Your game progress (coins, stars, energy, the items on your board and in storage, room renovations, the Finds Book, daily mailbox streak) and your sound and notification settings are stored",
+                  "ads_en": "optional reward videos that play only when you tap to get a reward",
+                  "iap_en": "The optional one-time purchase"},
 }
 
 
@@ -88,7 +91,7 @@ def en(a):
     return f"""
 <section lang="en" id="en">
 <h1>{a['name']} – Privacy Policy</h1>
-<p class="date">Last updated: {a.get('updated_en', UPDATED_EN)} · <a href="#tr">Türkçe sürüm yukarıda</a></p>
+<p class="date">Last updated: {a.get('updated_en', UPDATED_EN)}{'' if a.get('en_only') else ' · <a href="#tr">Türkçe sürüm yukarıda</a>'}</p>
 
 <p>This privacy policy explains what information the game <strong>{a['name']}</strong> (“the App”, package name <code>{a['package']}</code>), published by Master Chicken, handles and how.</p>
 
@@ -96,10 +99,10 @@ def en(a):
 <p>The App does not ask you to create an account. It does <strong>not</strong> collect personal information such as your name, email address, phone number, contacts, photos or location.</p>
 
 <h2>2. Game data stored on your device</h2>
-<p>Your scores, coins, unlocked skins/levels and sound and vibration settings are stored <strong>only on your device</strong>. They are not sent to us or to any server, and they are deleted when you uninstall the App.</p>
+<p>{a.get('data_en', 'Your scores, coins, unlocked skins/levels and sound and vibration settings are stored')} <strong>only on your device</strong>. They are not sent to us or to any server, and they are deleted when you uninstall the App.</p>
 
 <h2>3. Ads (Google AdMob)</h2>
-<p>The App is free and shows ads through Google AdMob (ads between games and optional reward videos). To show ads, measure ad performance and prevent fraud, AdMob may collect:</p>
+<p>The App is free and shows ads through Google AdMob ({a.get('ads_en', 'ads between games and optional reward videos')}). To show ads, measure ad performance and prevent fraud, AdMob may collect:</p>
 <ul>
   <li>Advertising ID (Android Advertising ID) and device information</li>
   <li>IP address and approximate location derived from it</li>
@@ -110,7 +113,7 @@ def en(a):
 <p><strong>Controlling your advertising ID:</strong> On Android, go to <em>Settings → Google → Ads</em> (or <em>Settings → Privacy → Ads</em>) to reset or delete your advertising ID.</p>
 
 <h2>4. In-app purchase</h2>
-<p>The “Remove ads” purchase is made through Google Play Billing. Your payment details are processed by Google and are never visible to the App. The App only receives confirmation that the purchase was completed and stores that on your device.</p>
+<p>{a.get('iap_en', 'The “Remove ads” purchase')} is made through Google Play Billing. Your payment details are processed by Google and are never visible to the App. The App only receives confirmation that the purchase was completed and stores that on your device.</p>
 {share}
 <h2>{n}. Children</h2>
 <p>The App is not directed to children under 13 and does not knowingly collect personal data from children.</p>
@@ -128,12 +131,16 @@ def en(a):
 
 
 def page(key, a):
+    en_only = a.get("en_only")
+    lang = "en" if en_only else "tr"
+    title = "Privacy Policy" if en_only else "Gizlilik Politikası / Privacy Policy"
+    body = en(a) if en_only else tr(a) + "\n" + en(a)
     return f"""<!doctype html>
-<html lang="tr">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{a['name']} – Gizlilik Politikası / Privacy Policy</title>
+<title>{a['name']} – {title}</title>
 <style>
   body{{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:720px;margin:0 auto;padding:32px 20px 64px;line-height:1.6;color:#16181D;background:{a['bg']}}}
   h1{{font-size:28px;margin-bottom:4px}}
@@ -145,8 +152,7 @@ def page(key, a):
 </style>
 </head>
 <body>
-{tr(a)}
-{en(a)}
+{body}
 </body>
 </html>
 """
