@@ -10,16 +10,56 @@ CONTACT = "gezer83serdar@gmail.com"
 
 APPS = {
     "yonga": {"name": "Yonga", "package": "com.masterchicken.yonga", "accent": "#B4441F", "bg": "#FFF8EE", "share": True},
-    "starhop": {"name": "Star Hop", "package": "com.masterchicken.starhop", "accent": "#9A6A00", "bg": "#FFFBEF", "share": False},
-    "flipnir": {"name": "Flipnir", "package": "com.masterchicken.flipnir", "accent": "#A0127F", "bg": "#FFF6FC", "share": False},
-    "huedrop": {"name": "Hue Drop", "package": "com.masterchicken.huedrop", "accent": "#2E7D12", "bg": "#F6FFF2", "share": False},
-    "neonbridge": {"name": "Neon Bridge", "package": "com.masterchicken.neonbridge", "accent": "#00737F", "bg": "#F2FDFF", "share": False},
+    "starhop": {"name": "Star Hop", "package": "com.masterchicken.starhop", "accent": "#9A6A00", "bg": "#FFFBEF", "share": False, "noads": True, "updated_tr": "12 Aralık 2026", "updated_en": "12 December 2026"},
+    "flipnir": {"name": "Flipnir", "package": "com.masterchicken.flipnir", "accent": "#A0127F", "bg": "#FFF6FC", "share": False, "noads": True, "updated_tr": "12 Aralık 2026", "updated_en": "12 December 2026"},
+    "huedrop": {"name": "Hue Drop", "package": "com.masterchicken.huedrop", "accent": "#2E7D12", "bg": "#F6FFF2", "share": False, "noads": True, "updated_tr": "12 Aralık 2026", "updated_en": "12 December 2026"},
+    "neonbridge": {"name": "Neon Bridge", "package": "com.masterchicken.neonbridge", "accent": "#00737F", "bg": "#F2FDFF", "share": False, "noads": True, "updated_tr": "12 Aralık 2026", "updated_en": "12 December 2026"},
     "porchsale": {"name": "Porch Sale", "package": "com.masterchicken.porchsale", "accent": "#C8323A", "bg": "#FFFDF6", "share": False, "notify": True,
-                  "updated_tr": "24 Kasım 2026", "updated_en": "28 November 2026", "en_only": True,
+                  "updated_tr": "12 Aralık 2026", "updated_en": "12 December 2026", "en_only": True, "noads": True,
                   "data_en": "Your game progress (coins, stars, energy, the items on your board and in storage, room renovations, the Finds Book, daily mailbox streak) and your sound and notification settings are stored",
                   "ads_en": "optional reward videos that play only when you tap to get a reward",
                   "iap_en": "The optional one-time purchase"},
 }
+
+TR_NOADS = """<h2>3. Reklam ve satın alma yok</h2>
+<p>Uygulama tamamen ücretsizdir. <strong>Reklam göstermez</strong>, reklam veya analiz yazılımı içermez, reklam kimliğinizi (Advertising ID) kullanmaz ve uygulama içinde hiçbir şey satmaz.</p>
+"""
+
+EN_NOADS = """<h2>3. No ads, no purchases</h2>
+<p>The App is completely free. It <strong>shows no ads</strong>, contains no advertising or analytics software, does not use your advertising ID, and sells nothing inside the App.</p>
+"""
+
+TR_ADS = """<h2>3. Reklamlar (Google AdMob)</h2>
+<p>Uygulama ücretsizdir ve Google AdMob aracılığıyla reklam gösterir (oyun arası reklamlar ve isteğe bağlı ödüllü videolar). AdMob, reklam göstermek, reklam performansını ölçmek ve sahtekârlığı önlemek amacıyla şu bilgileri toplayabilir:</p>
+<ul>
+  <li>Reklam kimliği (Android Advertising ID) ve cihaz bilgileri</li>
+  <li>IP adresi ve buna dayalı yaklaşık konum</li>
+  <li>Reklamlarla etkileşimler ve uygulama performansı/hata bilgileri</li>
+</ul>
+<p>Bu bilgiler Google tarafından işlenir. Ayrıntılar için: <a href="https://policies.google.com/technologies/partner-sites">Google, iş ortaklarının sitelerini veya uygulamalarını kullandığınızda verilerinizi nasıl kullanır</a> ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</p>
+<p><strong>Onay:</strong> Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’deki kullanıcılardan, kişiselleştirilmiş reklamlar için Google’ın onay ekranı aracılığıyla izin istenir. Bu bölgelerde seçiminizi uygulamanın <em>Ayarlar → Gizlilik seçenekleri</em> bölümünden istediğiniz zaman değiştirebilirsiniz.</p>
+<p><strong>Reklam kimliğinizi kontrol etmek:</strong> Android’de <em>Ayarlar → Google → Reklamlar</em> (veya <em>Ayarlar → Gizlilik → Reklamlar</em>) bölümünden reklam kimliğinizi sıfırlayabilir ya da silebilirsiniz.</p>
+
+<h2>4. Uygulama içi satın alma</h2>
+<p>“Reklamları kaldır” satın alımı Google Play faturalandırma sistemi üzerinden yapılır. Ödeme bilgileriniz Google tarafından işlenir; Uygulama bu bilgileri görmez. Uygulama yalnızca satın alımın tamamlandığı bilgisini alır ve bunu cihazınızda saklar.</p>
+"""
+
+
+def en_ads(a):
+    return f"""<h2>3. Ads (Google AdMob)</h2>
+<p>The App is free and shows ads through Google AdMob ({a.get('ads_en', 'ads between games and optional reward videos')}). To show ads, measure ad performance and prevent fraud, AdMob may collect:</p>
+<ul>
+  <li>Advertising ID (Android Advertising ID) and device information</li>
+  <li>IP address and approximate location derived from it</li>
+  <li>Interactions with ads and app performance/crash information</li>
+</ul>
+<p>This information is processed by Google. See <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p><strong>Consent:</strong> Users in the European Economic Area, the UK and Switzerland are asked for consent to personalised ads through Google’s consent form. In these regions you can change your choice at any time under <em>Settings → Privacy options</em> in the App.</p>
+<p><strong>Controlling your advertising ID:</strong> On Android, go to <em>Settings → Google → Ads</em> (or <em>Settings → Privacy → Ads</em>) to reset or delete your advertising ID.</p>
+
+<h2>4. In-app purchase</h2>
+<p>{a.get('iap_en', 'The “Remove ads” purchase')} is made through Google Play Billing. Your payment details are processed by Google and are never visible to the App. The App only receives confirmation that the purchase was completed and stores that on your device.</p>
+"""
 
 
 def tr(a):
@@ -27,7 +67,9 @@ def tr(a):
 <h2>5. Sonuç paylaşma</h2>
 <p>Günlük bulmacada “Sonucu paylaş” butonuna bastığınızda, puanınızı içeren kısa bir metin <strong>cihazınızda</strong> oluşturulur ve sizin seçtiğiniz uygulamaya (örneğin WhatsApp) aktarılır. Uygulama bu metni veya kiminle paylaştığınızı hiçbir yere göndermez ya da kaydetmez.</p>
 """ if a["share"] else ""
-    n = 6 if a["share"] else 5
+    n = (6 if a["share"] else 5) - (1 if a.get("noads") else 0)
+    if a.get("share") and a.get("noads"):
+        share = share.replace("<h2>5.", "<h2>4.")
     if a.get("notify"):
         share += f"""
 <h2>{n}. Hatırlatma bildirimleri</h2>
@@ -47,25 +89,13 @@ def tr(a):
 <h2>2. Cihazda saklanan oyun verileri</h2>
 <p>Skorlarınız, coinleriniz, açtığınız görünümler/bölümler ve ses-titreşim ayarlarınız yalnızca <strong>cihazınızda</strong> saklanır. Bu veriler bize veya başka bir sunucuya gönderilmez. Uygulamayı kaldırdığınızda silinir.</p>
 
-<h2>3. Reklamlar (Google AdMob)</h2>
-<p>Uygulama ücretsizdir ve Google AdMob aracılığıyla reklam gösterir (oyun arası reklamlar ve isteğe bağlı ödüllü videolar). AdMob, reklam göstermek, reklam performansını ölçmek ve sahtekârlığı önlemek amacıyla şu bilgileri toplayabilir:</p>
-<ul>
-  <li>Reklam kimliği (Android Advertising ID) ve cihaz bilgileri</li>
-  <li>IP adresi ve buna dayalı yaklaşık konum</li>
-  <li>Reklamlarla etkileşimler ve uygulama performansı/hata bilgileri</li>
-</ul>
-<p>Bu bilgiler Google tarafından işlenir. Ayrıntılar için: <a href="https://policies.google.com/technologies/partner-sites">Google, iş ortaklarının sitelerini veya uygulamalarını kullandığınızda verilerinizi nasıl kullanır</a> ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</p>
-<p><strong>Onay:</strong> Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’deki kullanıcılardan, kişiselleştirilmiş reklamlar için Google’ın onay ekranı aracılığıyla izin istenir. Bu bölgelerde seçiminizi uygulamanın <em>Ayarlar → Gizlilik seçenekleri</em> bölümünden istediğiniz zaman değiştirebilirsiniz.</p>
-<p><strong>Reklam kimliğinizi kontrol etmek:</strong> Android’de <em>Ayarlar → Google → Reklamlar</em> (veya <em>Ayarlar → Gizlilik → Reklamlar</em>) bölümünden reklam kimliğinizi sıfırlayabilir ya da silebilirsiniz.</p>
-
-<h2>4. Uygulama içi satın alma</h2>
-<p>“Reklamları kaldır” satın alımı Google Play faturalandırma sistemi üzerinden yapılır. Ödeme bilgileriniz Google tarafından işlenir; Uygulama bu bilgileri görmez. Uygulama yalnızca satın alımın tamamlandığı bilgisini alır ve bunu cihazınızda saklar.</p>
+{TR_NOADS if a.get("noads") else TR_ADS}
 {share}
 <h2>{n}. Çocuklar</h2>
 <p>Uygulama 13 yaşından küçük çocuklara yönelik değildir ve bilerek çocuklardan kişisel veri toplamaz.</p>
 
 <h2>{n + 1}. Veri güvenliği</h2>
-<p>Uygulamanın kendisi sunucuda veri saklamaz. Google hizmetlerine (reklamlar, satın alma) giden bağlantılar şifreli (HTTPS) yapılır.</p>
+<p>{"Uygulama internete bağlanmaz ve hiçbir sunucuya veri göndermez." if a.get("noads") else "Uygulamanın kendisi sunucuda veri saklamaz. Google hizmetlerine (reklamlar, satın alma) giden bağlantılar şifreli (HTTPS) yapılır."}</p>
 
 <h2>{n + 2}. Değişiklikler</h2>
 <p>Bu politika güncellenebilir. Güncel sürüm her zaman bu sayfada yayınlanır ve üstteki tarih değiştirilir.</p>
@@ -81,7 +111,9 @@ def en(a):
 <h2>5. Sharing results</h2>
 <p>When you tap “Share result” after the daily puzzle, a short text with your score is created <strong>on your device</strong> and handed to the app you choose (for example WhatsApp). The App does not send or store this text or who you share it with.</p>
 """ if a["share"] else ""
-    n = 6 if a["share"] else 5
+    n = (6 if a["share"] else 5) - (1 if a.get("noads") else 0)
+    if a.get("share") and a.get("noads"):
+        share = share.replace("<h2>5.", "<h2>4.")
     if a.get("notify"):
         share += f"""
 <h2>{n}. Reminder notifications</h2>
@@ -101,25 +133,13 @@ def en(a):
 <h2>2. Game data stored on your device</h2>
 <p>{a.get('data_en', 'Your scores, coins, unlocked skins/levels and sound and vibration settings are stored')} <strong>only on your device</strong>. They are not sent to us or to any server, and they are deleted when you uninstall the App.</p>
 
-<h2>3. Ads (Google AdMob)</h2>
-<p>The App is free and shows ads through Google AdMob ({a.get('ads_en', 'ads between games and optional reward videos')}). To show ads, measure ad performance and prevent fraud, AdMob may collect:</p>
-<ul>
-  <li>Advertising ID (Android Advertising ID) and device information</li>
-  <li>IP address and approximate location derived from it</li>
-  <li>Interactions with ads and app performance/crash information</li>
-</ul>
-<p>This information is processed by Google. See <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-<p><strong>Consent:</strong> Users in the European Economic Area, the UK and Switzerland are asked for consent to personalised ads through Google’s consent form. In these regions you can change your choice at any time under <em>Settings → Privacy options</em> in the App.</p>
-<p><strong>Controlling your advertising ID:</strong> On Android, go to <em>Settings → Google → Ads</em> (or <em>Settings → Privacy → Ads</em>) to reset or delete your advertising ID.</p>
-
-<h2>4. In-app purchase</h2>
-<p>{a.get('iap_en', 'The “Remove ads” purchase')} is made through Google Play Billing. Your payment details are processed by Google and are never visible to the App. The App only receives confirmation that the purchase was completed and stores that on your device.</p>
+{EN_NOADS if a.get("noads") else en_ads(a)}
 {share}
 <h2>{n}. Children</h2>
 <p>The App is not directed to children under 13 and does not knowingly collect personal data from children.</p>
 
 <h2>{n + 1}. Data security</h2>
-<p>The App itself does not store data on any server. Connections to Google services (ads, purchases) use encryption (HTTPS).</p>
+<p>{"The App does not connect to the internet and sends no data to any server." if a.get("noads") else "The App itself does not store data on any server. Connections to Google services (ads, purchases) use encryption (HTTPS)."}</p>
 
 <h2>{n + 2}. Changes</h2>
 <p>This policy may be updated. The current version is always published on this page with the date above.</p>
